@@ -1,0 +1,286 @@
+<html>
+<head>
+    <title>tessting</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+          crossorigin="anonymous">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="scripts.js"></script>
+
+    <style>
+        body {
+            background: #1a1c2c;
+            color: #f4f4f4;
+            font-family: "Press Start 2P", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            image-rendering: pixelated;
+            padding: 30px;
+            max-width: 1800px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        .panel,
+        #userTable {
+            background: #000000;
+            border-radius: 0;
+            border: 4px solid #ffffff;
+            box-shadow:
+                0 0 0 4px #000000,
+                0 0 0 8px #5b6ee1,
+                6px 6px 0 0 #000000;
+        }
+
+        .panel-heading {
+            background: linear-gradient(90deg, #5b6ee1, #c64b8f);
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 8px;
+            padding: 12px 16px;
+            border-bottom: 4px solid #ffffff;
+        }
+
+        .panel-body,
+        .panel-footer {
+            padding: 16px;
+        }
+
+        #userTable {
+            margin-top: 10px;
+            color: #f4f4f4;
+        }
+
+        #userTable thead {
+            background: #222034;
+        }
+
+        #userTable thead th {
+            border-color: #5b6ee1;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #userTable tbody tr {
+            background: #0f1020;
+        }
+
+        #userTable tbody tr:nth-child(even) {
+            background: #1d1f3b;
+        }
+
+        #userTable td,
+        #userTable th {
+            border-color: #5b6ee1;
+        }
+
+        .form-group label {
+            font-size: 8px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+        }
+
+        .form-control {
+            background: #000000;
+            border-radius: 0;
+            border: 3px solid #ffffff;
+            box-shadow: inset 0 0 0 3px #000000;
+            color: #f4f4f4;
+            font-size: 10px;
+            padding: 8px 10px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #5b6ee1;
+            box-shadow:
+                inset 0 0 0 3px #000000,
+                0 0 0 3px #5b6ee1;
+        }
+
+        .btn-pixel {
+            position: relative;
+            border-radius: 0;
+            border: 0;
+            background: #e76e55;
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 8px;
+            padding: 12px 20px;
+            letter-spacing: 1px;
+            box-shadow:
+                0 0 0 3px #ffffff,
+                0 0 0 6px #000000,
+                4px 4px 0 0 #000000;
+            margin: 4px;
+            width: 140px;
+        }
+
+        .btn-pixel:hover,
+        .btn-pixel:focus {
+            background: #ff9d72;
+            color: #ffffff;
+            transform: translate(-1px, -1px);
+            box-shadow:
+                0 0 0 3px #ffffff,
+                0 0 0 6px #000000,
+                6px 6px 0 0 #000000;
+        }
+
+        .btn-pixel:active {
+            transform: translate(2px, 2px);
+            box-shadow:
+                0 0 0 3px #ffffff,
+                0 0 0 6px #000000,
+                1px 1px 0 0 #000000;
+        }
+
+        .btn-danger-pixel {
+            background: #ac3232;
+        }
+
+        .btn-danger-pixel:hover,
+        .btn-danger-pixel:focus {
+            background: #d95763;
+        }
+
+        .btn-info-pixel {
+            background: #5b6ee1;
+        }
+
+        .btn-info-pixel:hover,
+        .btn-info-pixel:focus {
+            background: #8b9bff;
+        }
+
+        .btn-success-pixel {
+            background: #4caf50;
+        }
+
+        .btn-success-pixel:hover,
+        .btn-success-pixel:focus {
+            background: #6fd56f;
+        }
+
+        .control-panel {
+            background: #000000;
+            border: 4px solid #ffffff;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow:
+                0 0 0 4px #000000,
+                0 0 0 8px #5b6ee1;
+        }
+
+        .dpad,
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .dpad {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-buttons {
+            flex-wrap: wrap;
+        }
+
+        .col-sm-6,
+        .col-xs-12 {
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<script>
+    $(document).ready(function () {
+        userList();
+    });
+</script>
+
+<body>
+
+<div class="row">
+    <div class="col-sm-8">
+        <table id="userTable"
+               class="table table-bordered table-condensed table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>SURNAME</th>
+                <th>DESTROY</th>
+                <th>ALTER</th>
+            </tr>
+            </thead>
+        </table>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="panel panel-primary">
+            <div class="panel-heading">PLAYER STATUS</div>
+            <div class="panel-body">
+                <div id="userInfo"></div>
+            </div>
+            <div class="panel-footer">READY</div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-sm-6">
+        <div class="form-group">
+            <label>ENTER NAME</label>
+            <input type="text" id="firstname" class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label>ENTER SURNAME</label>
+            <input type="text" id="lastname" class="form-control"/>
+        </div>
+    </div>
+</div>
+
+<div class="control-panel">
+    <div class="row">
+        <div class="col-xs-12">
+            <h4 style="text-align: center; margin-bottom: 20px; color: #5b6ee1;">CONTROL PANEL</h4>
+        </div>
+    </div>
+
+    <div class="dpad">
+        <div>
+            <button type="button" class="btn btn-info-pixel" onclick="setFirstNameClick();">
+                NAME
+            </button>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <button type="button" class="btn btn-info-pixel" onclick="setLastNameClick();">
+                SURNAME
+            </button>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button type="button" class="btn btn-success-pixel" onclick="updateClick();">
+            A: CREATE
+        </button>
+        <button type="button" class="btn btn-danger-pixel" onclick="deleteAllEvenIdClick();">
+            B: EVEN KILL
+        </button>
+        <button type="button" class="btn btn-danger-pixel" onclick="deleteAllClick();">
+            SELECT: WIPE ALL
+        </button>
+        <button type="button" class="btn btn-success-pixel" onclick="userList();">
+            START: REFRESH
+        </button>
+    </div>
+</div>
+
+</body>
+</html>
+
